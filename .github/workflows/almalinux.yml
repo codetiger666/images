@@ -1,0 +1,60 @@
+name: almalinux
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: almalinux-${{ matrix.release }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        release:
+          - '8'
+          - '9'
+          - '10'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v2
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+
+      - name: Login to the GitHub Container Registry
+        uses: docker/login-action@v2
+        with:
+          registry: ghcr.io
+          username: ${{ github.repository_owner }}
+          password: ${{ secrets.GHCR_PAT }}
+
+      - name: handle release
+        run: |
+          sed -i 's|ARG OS_VERSION=9|ARG OS_VERSION=${{ matrix.release }}|' ./almalinux/Dockerfile
+
+      - name: Build And Push
+        uses: docker/build-push-action@v3
+        if: ${{ matrix.release != '9' }}
+        with:
+          context: .
+          file: ./almalinux/Dockerfile
+          push: true
+          platforms: linux/amd64,linux/arm64
+          tags: |
+            ghcr.io/codetiger666/images/almalinux:${{ matrix.release }}
+
+      - name: Build And Push
+        uses: docker/build-push-action@v3
+        if: ${{ matrix.release == '9' }}
+        with:
+          context: .
+          file: ./almalinux/Dockerfile
+          push: true
+          platforms: linux/amd64,linux/arm64
+          tags: |
+            ghcr.io/codetiger666/images/almalinux:${{ matrix.release }}
+            ghcr.io/codetiger666/images/almalinux:latest
