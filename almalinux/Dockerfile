@@ -13,7 +13,7 @@ fi && \
 curl https://raw.githubusercontent.com/codetiger666/linux/refs/heads/master/scripts/linux/almalinux/almalinux.repo > /etc/yum.repos.d/almalinux.repo && \
 dnf install -y pcre-devel ldc libevent-devel sqlite-devel net-snmp-devel mysql-community-client mysql-community-common mysql-community-devel \
 mysql-community-libs rpmdevtools libssh2-devel OpenIPMI-devel openssl-devel libxslt* perl-ExtUtils-Embed gcc-c++ python subversion gperf make \
-rpm-build git curl bzip2-devel libcurl-devel gd gd-devel  libtidy libtidy-devel GeoIP-devel libatomic_ops-devel zlib-devel unzip libstdc++* \
+rpm-build git bzip2-devel gd gd-devel  libtidy libtidy-devel GeoIP-devel libatomic_ops-devel zlib-devel unzip libstdc++* \
 net-snmp-utils gmp gmp-devel gmp gmp-devel openldap openldap-devel libpcap-devel glib2-devel GeoIP-devel libxml2-devel libxml2-devel vim wget \
 automake mlocate openssl-devel pam-devel unzip gcc screen openssl openssl-devel bash-completion* pcre-devel pcre2-devel libxslt* perl-ExtUtils-Embed \
 createrepo gcc-c++ dbus dbus-devel nodejs20 nodejs22 nodejs24 nodejs26 lksctp-tools-devel perl-FindBin perl-core python3 python3-pip glibc-devel glibc-static \
